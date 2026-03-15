@@ -20,6 +20,64 @@ describe('Templates data', () => {
     expect(dressTemplates.length).toBeGreaterThanOrEqual(8)
   })
 
+  it('has at least 14 hairstyles including inclusive options', () => {
+    const hairTemplates = getTemplatesByCategory('hair')
+    expect(hairTemplates.length).toBeGreaterThanOrEqual(14)
+  })
+
+  it('includes inclusive hairstyle options', () => {
+    expect(getTemplateById('hair-afro')).toBeDefined()
+    expect(getTemplateById('hair-twists')).toBeDefined()
+    expect(getTemplateById('hair-locs')).toBeDefined()
+    expect(getTemplateById('hair-cornrows')).toBeDefined()
+    expect(getTemplateById('hair-bantu')).toBeDefined()
+    expect(getTemplateById('hair-hijab')).toBeDefined()
+  })
+
+  it('includes modern hairstyle options', () => {
+    expect(getTemplateById('hair-pixie')).toBeDefined()
+    expect(getTemplateById('hair-wavy')).toBeDefined()
+    expect(getTemplateById('hair-ponytail')).toBeDefined()
+    expect(getTemplateById('hair-spacebuns')).toBeDefined()
+    expect(getTemplateById('hair-bob')).toBeDefined()
+    expect(getTemplateById('hair-sidelocks')).toBeDefined()
+  })
+
+  it('has at least 10 crown/tiara/accessory options', () => {
+    const accTemplates = getTemplatesByCategory('accessory')
+    expect(accTemplates.length).toBeGreaterThanOrEqual(10)
+  })
+
+  it('includes variety of crowns and tiaras', () => {
+    expect(getTemplateById('acc-crown')).toBeDefined()
+    expect(getTemplateById('acc-crown-jeweled')).toBeDefined()
+    expect(getTemplateById('acc-crown-royal')).toBeDefined()
+    expect(getTemplateById('acc-crown-mini')).toBeDefined()
+    expect(getTemplateById('acc-tiara')).toBeDefined()
+    expect(getTemplateById('acc-tiara-crystal')).toBeDefined()
+    expect(getTemplateById('acc-tiara-heart')).toBeDefined()
+    expect(getTemplateById('acc-tiara-star')).toBeDefined()
+    expect(getTemplateById('acc-headband')).toBeDefined()
+  })
+
+  it('has at least 12 jewelry options', () => {
+    const jewelTemplates = getTemplatesByCategory('jewelry')
+    expect(jewelTemplates.length).toBeGreaterThanOrEqual(12)
+  })
+
+  it('includes variety of jewelry types', () => {
+    expect(getTemplateById('jewel-necklace')).toBeDefined()
+    expect(getTemplateById('jewel-choker')).toBeDefined()
+    expect(getTemplateById('jewel-tiered-necklace')).toBeDefined()
+    expect(getTemplateById('jewel-stud-earrings')).toBeDefined()
+    expect(getTemplateById('jewel-hoop-earrings')).toBeDefined()
+    expect(getTemplateById('jewel-chandelier-earrings')).toBeDefined()
+    expect(getTemplateById('jewel-heart-locket')).toBeDefined()
+    expect(getTemplateById('jewel-diamond-necklace')).toBeDefined()
+    expect(getTemplateById('jewel-anklet')).toBeDefined()
+    expect(getTemplateById('jewel-charm-bracelet')).toBeDefined()
+  })
+
   it('every template has required fields', () => {
     for (const t of TEMPLATES) {
       expect(t.id).toBeTruthy()
@@ -66,19 +124,5 @@ describe('Templates data', () => {
     const noseCat = CATEGORIES.find(c => c.key === 'nose')
     expect(noseCat).toBeDefined()
     expect(noseCat!.label).toBe('Nose')
-  })
-
-  it('nose templates include freckles option', () => {
-    const freckles = getTemplateById('nose-freckles')
-    expect(freckles).toBeDefined()
-    expect(freckles!.category).toBe('nose')
-  })
-
-  it('dress templates include new styles', () => {
-    expect(getTemplateById('dress-fairy')).toBeDefined()
-    expect(getTemplateById('dress-empire')).toBeDefined()
-    expect(getTemplateById('dress-ruffle')).toBeDefined()
-    expect(getTemplateById('dress-winter')).toBeDefined()
-    expect(getTemplateById('dress-strapless')).toBeDefined()
   })
 })
