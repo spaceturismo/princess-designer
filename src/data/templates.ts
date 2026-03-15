@@ -1,0 +1,310 @@
+import type { PrincessAttribute, CategoryLabel } from '../types'
+
+export const CATEGORIES: CategoryLabel[] = [
+  { key: 'hair', label: 'Hair', icon: '💇' },
+  { key: 'face', label: 'Face', icon: '👩' },
+  { key: 'eyes', label: 'Eyes', icon: '👁' },
+  { key: 'mouth', label: 'Mouth', icon: '👄' },
+  { key: 'dress', label: 'Dress', icon: '👗' },
+  { key: 'accessory', label: 'Accessories', icon: '👑' },
+  { key: 'jewelry', label: 'Jewelry', icon: '💎' },
+]
+
+export const SKIN_COLORS = [
+  '#FDEBD0', '#F5CBA7', '#E8B97E', '#D4A574', '#C68642',
+  '#A0522D', '#8B4513', '#654321', '#FFE4C4', '#FFDAB9',
+]
+
+export const TEMPLATES: PrincessAttribute[] = [
+  // Hair styles
+  {
+    id: 'hair-long',
+    name: 'Long Flowing',
+    category: 'hair',
+    svgPath: 'M50,25 C20,25 10,50 10,80 C10,90 15,100 20,105 L20,140 C20,145 25,148 30,145 L30,100 C30,95 35,60 50,45 C65,60 70,95 70,100 L70,145 C75,148 80,145 80,140 L80,105 C85,100 90,90 90,80 C90,50 80,25 50,25 Z',
+    defaultColor: '#8B4513',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'hair-curly',
+    name: 'Curly',
+    category: 'hair',
+    svgPath: 'M50,25 C25,20 5,40 10,70 C5,75 8,90 15,95 C10,100 12,115 20,118 L20,140 C25,142 28,138 28,135 L28,105 C35,95 40,60 50,45 C60,60 65,95 72,105 L72,135 C72,138 75,142 80,140 L80,118 C88,115 90,100 85,95 C92,90 95,75 90,70 C95,40 75,20 50,25 Z',
+    defaultColor: '#D4A017',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'hair-bun',
+    name: 'Elegant Bun',
+    category: 'hair',
+    svgPath: 'M50,10 C35,10 30,18 35,25 C25,22 18,28 22,38 C18,35 12,42 18,50 L20,55 C15,50 15,40 20,35 C15,45 20,55 30,55 L30,50 C35,45 42,35 50,32 C58,35 65,45 70,50 L70,55 C80,55 85,45 80,35 C85,40 85,50 80,55 L82,50 C88,42 82,35 78,38 C82,28 75,22 65,25 C70,18 65,10 50,10 Z',
+    defaultColor: '#1a1a1a',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'hair-braids',
+    name: 'Braids',
+    category: 'hair',
+    svgPath: 'M50,25 C30,25 15,40 15,55 L15,65 C12,68 10,72 12,76 C10,80 12,84 15,85 C12,88 14,95 18,95 L22,140 C25,142 28,140 26,135 L22,90 C25,85 28,75 25,65 L25,55 C30,45 40,38 50,35 C60,38 70,45 75,55 L75,65 C72,75 75,85 78,90 L74,135 C72,140 75,142 78,140 L82,95 C86,95 88,88 85,85 C88,84 90,80 88,76 C90,72 88,68 85,65 L85,55 C85,40 70,25 50,25 Z',
+    defaultColor: '#C04000',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'hair-short',
+    name: 'Short & Cute',
+    category: 'hair',
+    svgPath: 'M50,25 C28,25 12,42 12,60 C12,68 15,72 20,72 C18,68 17,62 18,55 C22,40 35,32 50,30 C65,32 78,40 82,55 C83,62 82,68 80,72 C85,72 88,68 88,60 C88,42 72,25 50,25 Z',
+    defaultColor: '#FF69B4',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+
+  // Face shapes
+  {
+    id: 'face-round',
+    name: 'Round',
+    category: 'face',
+    svgPath: 'M50,30 C70,30 82,45 82,65 C82,85 70,100 50,100 C30,100 18,85 18,65 C18,45 30,30 50,30 Z',
+    defaultColor: '#FDEBD0',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'face-oval',
+    name: 'Oval',
+    category: 'face',
+    svgPath: 'M50,28 C68,28 80,42 80,62 C80,88 68,105 50,105 C32,105 20,88 20,62 C20,42 32,28 50,28 Z',
+    defaultColor: '#FDEBD0',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'face-heart',
+    name: 'Heart',
+    category: 'face',
+    svgPath: 'M50,30 C72,30 84,45 84,60 C84,78 72,95 50,108 C28,95 16,78 16,60 C16,45 28,30 50,30 Z',
+    defaultColor: '#FDEBD0',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+
+  // Eyes
+  {
+    id: 'eyes-big',
+    name: 'Big Sparkly',
+    category: 'eyes',
+    svgPath: 'M30,60 C30,54 34,50 38,50 C42,50 46,54 46,60 C46,66 42,70 38,70 C34,70 30,66 30,60 Z M54,60 C54,54 58,50 62,50 C66,50 70,54 70,60 C70,66 66,70 62,70 C58,70 54,66 54,60 Z',
+    defaultColor: '#4169E1',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'eyes-almond',
+    name: 'Almond',
+    category: 'eyes',
+    svgPath: 'M26,62 C30,56 36,54 40,54 C44,54 48,56 48,62 C48,66 44,68 40,68 C36,68 30,66 26,62 Z M52,62 C56,56 62,54 66,54 C70,54 74,56 74,62 C74,66 70,68 66,68 C62,68 56,66 52,62 Z',
+    defaultColor: '#228B22',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'eyes-cat',
+    name: 'Cat Eyes',
+    category: 'eyes',
+    svgPath: 'M24,60 C28,55 34,53 40,55 C46,57 48,62 46,65 C42,68 36,68 30,66 C26,64 24,62 24,60 Z M54,65 C52,62 54,57 60,55 C66,53 72,55 76,60 C76,62 74,64 70,66 C64,68 58,68 54,65 Z',
+    defaultColor: '#9370DB',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'eyes-round',
+    name: 'Round Cute',
+    category: 'eyes',
+    svgPath: 'M30,60 C30,53 34,48 39,48 C44,48 48,53 48,60 C48,67 44,72 39,72 C34,72 30,67 30,60 Z M52,60 C52,53 56,48 61,48 C66,48 70,53 70,60 C70,67 66,72 61,72 C56,72 52,67 52,60 Z',
+    defaultColor: '#8B4513',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+
+  // Mouths
+  {
+    id: 'mouth-smile',
+    name: 'Happy Smile',
+    category: 'mouth',
+    svgPath: 'M38,82 C42,90 58,90 62,82',
+    defaultColor: '#FF6B81',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'mouth-grin',
+    name: 'Big Grin',
+    category: 'mouth',
+    svgPath: 'M35,80 C38,78 42,77 50,77 C58,77 62,78 65,80 C62,88 55,92 50,92 C45,92 38,88 35,80 Z',
+    defaultColor: '#FF6B81',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'mouth-small',
+    name: 'Petite',
+    category: 'mouth',
+    svgPath: 'M44,83 C46,87 54,87 56,83',
+    defaultColor: '#E75480',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'mouth-kiss',
+    name: 'Kiss',
+    category: 'mouth',
+    svgPath: 'M46,80 C44,82 44,86 46,88 C48,90 52,90 54,88 C56,86 56,82 54,80 C52,78 48,78 46,80 Z',
+    defaultColor: '#FF1493',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+
+  // Dresses
+  {
+    id: 'dress-ballgown',
+    name: 'Ball Gown',
+    category: 'dress',
+    svgPath: 'M40,110 L35,115 C35,115 30,120 25,140 C20,160 10,200 10,200 L90,200 C90,200 80,160 75,140 C70,120 65,115 65,115 L60,110 C58,108 52,106 50,106 C48,106 42,108 40,110 Z',
+    defaultColor: '#FF69B4',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'dress-aline',
+    name: 'A-Line',
+    category: 'dress',
+    svgPath: 'M42,110 L38,115 C35,120 28,150 22,200 L78,200 C72,150 65,120 62,115 L58,110 C56,108 52,106 50,106 C48,106 44,108 42,110 Z',
+    defaultColor: '#9370DB',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'dress-mermaid',
+    name: 'Mermaid',
+    category: 'dress',
+    svgPath: 'M42,110 C40,115 38,125 38,140 C38,155 38,165 35,175 C30,185 20,195 15,200 L85,200 C80,195 70,185 65,175 C62,165 62,155 62,140 C62,125 60,115 58,110 C56,108 52,106 50,106 C48,106 44,108 42,110 Z',
+    defaultColor: '#20B2AA',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'dress-princess',
+    name: 'Classic Princess',
+    category: 'dress',
+    svgPath: 'M40,110 L36,118 C36,118 34,122 32,130 L30,140 C28,148 22,170 15,200 L85,200 C78,170 72,148 70,140 L68,130 C66,122 64,118 64,118 L60,110 C56,106 44,106 40,110 Z M32,130 L68,130 M30,150 C40,145 60,145 70,150',
+    defaultColor: '#FFD700',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+
+  // Accessories
+  {
+    id: 'acc-crown',
+    name: 'Crown',
+    category: 'accessory',
+    svgPath: 'M30,30 L33,15 L38,25 L42,8 L50,22 L58,8 L62,25 L67,15 L70,30 Z',
+    defaultColor: '#FFD700',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'acc-tiara',
+    name: 'Tiara',
+    category: 'accessory',
+    svgPath: 'M28,35 C32,28 38,22 42,20 C45,18 48,15 50,12 C52,15 55,18 58,20 C62,22 68,28 72,35 L70,36 C66,30 60,25 56,23 C53,21 51,18 50,16 C49,18 47,21 44,23 C40,25 34,30 30,36 Z',
+    defaultColor: '#C0C0C0',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'acc-bow',
+    name: 'Hair Bow',
+    category: 'accessory',
+    svgPath: 'M50,22 C45,18 35,15 32,20 C29,25 38,28 50,22 Z M50,22 C55,18 65,15 68,20 C71,25 62,28 50,22 Z M48,20 C48,20 48,24 50,22 C52,24 52,20 52,20 C51,19 49,19 48,20 Z',
+    defaultColor: '#FF69B4',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'acc-flowers',
+    name: 'Flower Crown',
+    category: 'accessory',
+    svgPath: 'M25,38 C27,34 32,33 34,36 C36,33 41,34 40,38 C41,40 38,42 34,40 C30,42 27,40 25,38 Z M42,30 C44,26 49,25 51,28 C53,25 58,26 57,30 C58,32 55,34 51,32 C47,34 44,32 42,30 Z M60,34 C62,30 67,29 69,32 C71,29 76,30 75,34 C76,36 73,38 69,36 C65,38 62,36 60,34 Z',
+    defaultColor: '#FF6B9D',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'acc-wand',
+    name: 'Magic Wand',
+    category: 'accessory',
+    svgPath: 'M85,120 L95,80 L92,78 M95,80 L98,82 M95,80 L95,75 L91,77 L88,73 L90,78 L86,79 L90,80 L88,85 L92,82 L96,85 L94,80 Z',
+    defaultColor: '#FFD700',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+
+  // Jewelry
+  {
+    id: 'jewel-necklace',
+    name: 'Pearl Necklace',
+    category: 'jewelry',
+    svgPath: 'M35,105 C35,102 38,100 42,100 C44,100 46,101 48,102 L50,104 L52,102 C54,101 56,100 58,100 C62,100 65,102 65,105 M40,101 A2,2 0 1,1 40,105 A2,2 0 1,1 40,101 M46,103 A2,2 0 1,1 46,107 A2,2 0 1,1 46,103 M54,103 A2,2 0 1,1 54,107 A2,2 0 1,1 54,103 M60,101 A2,2 0 1,1 60,105 A2,2 0 1,1 60,101 M50,105 A3,3 0 1,1 50,111 A3,3 0 1,1 50,105',
+    defaultColor: '#FFFAF0',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'jewel-pendant',
+    name: 'Gem Pendant',
+    category: 'jewelry',
+    svgPath: 'M38,105 C42,100 58,100 62,105 M50,104 L50,110 M46,112 L50,118 L54,112 L50,110 Z',
+    defaultColor: '#E0115F',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'jewel-earrings',
+    name: 'Drop Earrings',
+    category: 'jewelry',
+    svgPath: 'M20,65 L18,72 L16,78 A3,4 0 1,0 22,78 L20,72 Z M80,65 L82,72 L84,78 A3,4 0 1,0 78,78 L80,72 Z',
+    defaultColor: '#FFD700',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'jewel-bracelet',
+    name: 'Bracelet',
+    category: 'jewelry',
+    svgPath: 'M12,185 C12,182 15,180 18,180 C21,180 24,182 24,185 C24,188 21,190 18,190 C15,190 12,188 12,185 Z M14,185 A1.5,1.5 0 1,1 17,185 M18,185 A1.5,1.5 0 1,1 21,185',
+    defaultColor: '#FFD700',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+  {
+    id: 'jewel-ring',
+    name: 'Princess Ring',
+    category: 'jewelry',
+    svgPath: 'M76,185 C76,182 79,180 82,180 C85,180 88,182 88,185 C88,188 85,190 82,190 C79,190 76,188 76,185 Z M82,178 L80,175 L82,172 L84,175 Z',
+    defaultColor: '#E0115F',
+    defaultScale: 1,
+    defaultOffsetY: 0,
+  },
+]
+
+export function getTemplatesByCategory(category: PrincessAttribute['category']): PrincessAttribute[] {
+  return TEMPLATES.filter(t => t.category === category)
+}
+
+export function getTemplateById(id: string): PrincessAttribute | undefined {
+  return TEMPLATES.find(t => t.id === id)
+}
