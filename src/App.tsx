@@ -72,7 +72,7 @@ function App() {
       </header>
 
       <div className="canvas-area">
-        <PrincessCanvas design={design} size={280} />
+        <PrincessCanvas design={design} size={180} />
       </div>
 
       <div className="name-bar">

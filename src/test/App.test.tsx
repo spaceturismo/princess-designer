@@ -18,11 +18,13 @@ describe('App', () => {
     expect(screen.getByTestId('princess-canvas')).toBeInTheDocument()
   })
 
-  it('renders category tabs', () => {
+  it('renders all category tabs including nose', () => {
     render(<App />)
     expect(screen.getByTestId('tab-hair')).toBeInTheDocument()
     expect(screen.getByTestId('tab-face')).toBeInTheDocument()
     expect(screen.getByTestId('tab-eyes')).toBeInTheDocument()
+    expect(screen.getByTestId('tab-nose')).toBeInTheDocument()
+    expect(screen.getByTestId('tab-mouth')).toBeInTheDocument()
     expect(screen.getByTestId('tab-dress')).toBeInTheDocument()
     expect(screen.getByTestId('tab-accessory')).toBeInTheDocument()
     expect(screen.getByTestId('tab-jewelry')).toBeInTheDocument()
@@ -35,13 +37,47 @@ describe('App', () => {
     expect(hairTab.className).toContain('active')
   })
 
+  it('can switch to nose category and see templates', async () => {
+    render(<App />)
+    const noseTab = screen.getByTestId('tab-nose')
+    await userEvent.click(noseTab)
+    expect(noseTab.className).toContain('active')
+    expect(screen.getByTestId('template-nose-small')).toBeInTheDocument()
+    expect(screen.getByTestId('template-nose-pointed')).toBeInTheDocument()
+    expect(screen.getByTestId('template-nose-round')).toBeInTheDocument()
+  })
+
+  it('can select a nose template', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByTestId('tab-nose'))
+    await userEvent.click(screen.getByTestId('template-nose-small'))
+    expect(screen.getByTestId('customize-panel')).toBeInTheDocument()
+  })
+
   it('can select a template', async () => {
     render(<App />)
-    // Click face tab first (default)
     const faceTemplate = screen.getByTestId('template-face-round')
     await userEvent.click(faceTemplate)
-    // Should switch to customize view
     expect(screen.getByTestId('customize-panel')).toBeInTheDocument()
+  })
+
+  it('can select a dress template', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByTestId('tab-dress'))
+    expect(screen.getByTestId('template-dress-ballgown')).toBeInTheDocument()
+    expect(screen.getByTestId('template-dress-fairy')).toBeInTheDocument()
+    expect(screen.getByTestId('template-dress-empire')).toBeInTheDocument()
+    expect(screen.getByTestId('template-dress-ruffle')).toBeInTheDocument()
+    expect(screen.getByTestId('template-dress-winter')).toBeInTheDocument()
+    expect(screen.getByTestId('template-dress-strapless')).toBeInTheDocument()
+    await userEvent.click(screen.getByTestId('template-dress-ballgown'))
+    expect(screen.getByTestId('customize-panel')).toBeInTheDocument()
+  })
+
+  it('canvas viewBox is tall enough to show dresses', () => {
+    render(<App />)
+    const canvas = screen.getByTestId('princess-canvas')
+    expect(canvas.getAttribute('viewBox')).toBe('0 0 100 200')
   })
 
   it('can type a princess name', async () => {
@@ -93,25 +129,19 @@ describe('App', () => {
     render(<App />)
     expect(screen.getByTestId('category-panel')).toBeInTheDocument()
 
-    // Select a template to go to customize
     await userEvent.click(screen.getByTestId('template-face-round'))
     expect(screen.getByTestId('customize-panel')).toBeInTheDocument()
 
-    // Click Choose Style
     await userEvent.click(screen.getByText('Choose Style'))
     expect(screen.getByTestId('category-panel')).toBeInTheDocument()
   })
 
   it('can remove an applied attribute', async () => {
     render(<App />)
-    // Apply a face
     await userEvent.click(screen.getByTestId('template-face-round'))
-    // Go back to design view
     await userEvent.click(screen.getByText('Choose Style'))
-    // Remove button should exist
     const removeBtn = screen.getByTestId('remove-attribute')
     await userEvent.click(removeBtn)
-    // Template should no longer be active
     const faceBtn = screen.getByTestId('template-face-round')
     expect(faceBtn.className).not.toContain('active')
   })
@@ -133,10 +163,8 @@ describe('App', () => {
 
   it('saved princess appears in gallery', async () => {
     render(<App />)
-    // Name and save
     await userEvent.type(screen.getByTestId('name-input'), 'Galaxy Princess')
     await userEvent.click(screen.getByTestId('save-btn'))
-    // Open gallery
     await userEvent.click(screen.getByTestId('open-gallery'))
     expect(screen.getByText('Galaxy Princess')).toBeInTheDocument()
   })

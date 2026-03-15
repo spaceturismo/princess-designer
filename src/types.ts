@@ -1,7 +1,7 @@
 export interface PrincessAttribute {
   id: string
   name: string
-  category: 'face' | 'eyes' | 'mouth' | 'hair' | 'dress' | 'accessory' | 'jewelry'
+  category: 'face' | 'eyes' | 'nose' | 'mouth' | 'hair' | 'dress' | 'accessory' | 'jewelry'
   svgPath: string
   defaultColor: string
   defaultScale: number

@@ -9,6 +9,17 @@ describe('Templates data', () => {
     }
   })
 
+  it('has nose category with templates', () => {
+    const noseTemplates = getTemplatesByCategory('nose')
+    expect(noseTemplates.length).toBeGreaterThanOrEqual(4)
+    expect(noseTemplates.every(t => t.category === 'nose')).toBe(true)
+  })
+
+  it('has at least 8 dress templates', () => {
+    const dressTemplates = getTemplatesByCategory('dress')
+    expect(dressTemplates.length).toBeGreaterThanOrEqual(8)
+  })
+
   it('every template has required fields', () => {
     for (const t of TEMPLATES) {
       expect(t.id).toBeTruthy()
@@ -49,5 +60,25 @@ describe('Templates data', () => {
       expect(cat.label).toBeTruthy()
       expect(cat.icon).toBeTruthy()
     }
+  })
+
+  it('includes nose in categories list', () => {
+    const noseCat = CATEGORIES.find(c => c.key === 'nose')
+    expect(noseCat).toBeDefined()
+    expect(noseCat!.label).toBe('Nose')
+  })
+
+  it('nose templates include freckles option', () => {
+    const freckles = getTemplateById('nose-freckles')
+    expect(freckles).toBeDefined()
+    expect(freckles!.category).toBe('nose')
+  })
+
+  it('dress templates include new styles', () => {
+    expect(getTemplateById('dress-fairy')).toBeDefined()
+    expect(getTemplateById('dress-empire')).toBeDefined()
+    expect(getTemplateById('dress-ruffle')).toBeDefined()
+    expect(getTemplateById('dress-winter')).toBeDefined()
+    expect(getTemplateById('dress-strapless')).toBeDefined()
   })
 })

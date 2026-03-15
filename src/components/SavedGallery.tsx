@@ -23,7 +23,7 @@ export function SavedGallery({ designs, onLoad, onDelete, onClose }: Props) {
           <div className="gallery-grid">
             {designs.map(d => (
               <div key={d.id} className="gallery-card" data-testid={`saved-${d.id}`}>
-                <PrincessCanvas design={d} size={120} />
+                <PrincessCanvas design={d} size={80} />
                 <p className="gallery-name">{d.name}</p>
                 <div className="gallery-actions">
                   <button className="btn-small btn-load" onClick={() => onLoad(d)}>Edit</button>
